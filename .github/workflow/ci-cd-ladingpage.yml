@@ -17,13 +17,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: Set up Python 3.10
+    - name: Set up Python 3.15
       uses: actions/setup-python@v3
       with:
-        python-version: "3.14"
+        python-version: "3.15"
     - name: Install dependencies
       run: |
-        pip install -r requirements.txt; fi
+        pip install -r requirements.txt
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
@@ -32,12 +32,10 @@ jobs:
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     #bloque de pruebas
     - name: Construir imagen de docker
-      run: docker build -t ghcr.io/Walter-ux-byte/ci-cd-cuarto:1.0 .
+      run: docker build -t ghcr.io/walter-ux-byte/ci-cd-cuarto:1.0 .
 
     - name: Login en GHCR
       run: echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
     
-    -name: Subir la imagen de la imagen creada 
-     run: dockerpush ghcr.io/Walter-ux-byte/ci-cd-cuarto:1.0 .
-     
-       
+    - name: Subir la imagen de la imagen creada 
+      run: docker push ghcr.io/walter-ux-byte/ci-cd-cuarto:1.0
