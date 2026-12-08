@@ -11,11 +11,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar el resto del código de la aplicación al contenedor
-COPY calculadora.py .
+COPY app.py .
 
-# Eliminar carpetas innecesarias dentro del contenedor (como el entorno virtual local)
-RUN rm -rf venv
+#Exponer el puerto en el corre flask
+EXPOSE 5000
 
-# Comando para ejecutar la aplicación
 # Utilizar ENTRYPOINT en lugar de CMD 
-CMD ["python", "calculadora.py"]
+CMD ["python", "app.py"]
